@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТЕПЛОСНАБ-НС</title>
+<meta name="claude:search" content="Сайт ТЕПЛОСНАБ-НС по заказу «Актау 1 к-т». Главная страница — вращаемая 3D-модель сборки с кликабельными выносками изделий. Также сборочный чертёж комплекта трубной обвязки с кликабельными выносками изделий, карточки изделий с резкой, сваркой, техпроцессом по пяти этапам, массой и временем. Вкладка с вращаемой 3D-моделью сборки. Калькулятор для ПТО: план по дням с изделиями и операциями, ввод факта, пересчёт от факта, итоги по неделям и месяцам, бригада из резчиков, сварщиков, слесарей и маляров. Тёмно-синий и красный фирменный стиль.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1230);--ink:light-dark(#111833,#eef1fa);--mut:light-dark(#4d5676,#a9b2d0);
+--navy:#1b2a63;--navy2:light-dark(#eef1fa,#141e45);--red:#e2231a;--line:light-dark(#d6dbea,#2a3768);--card:light-dark(#fff,#111a40);
+--ok:light-dark(#0b7a43,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Exo 2",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-style:italic;font-weight:800;font-size:clamp(26px,4vw,44px)}
+h2{font-weight:800;font-size:clamp(24px,3vw,34px);font-style:italic}
+h3{font-weight:800;font-size:21px}
+.band{padding-block:clamp(20px,3vw,44px);padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--navy);color:#fff}
+header .wrap{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+header .band{padding-block:14px}
+.logo{width:76px;height:76px;border-radius:50%;background:#fff;object-fit:contain;padding:4px;flex:none}
+header .t{flex:1 1 260px}
+header .t p{margin:4px 0 0;color:#c9d1ee;font-size:15px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-weight:700;padding:12px 18px;border-radius:10px;border:2px solid #3b4c8f;min-height:48px;display:inline-flex;align-items:center}
+nav a[aria-current=true]{background:var(--red);border-color:var(--red)}
+.stripe{height:6px;background:var(--red)}
+.view[hidden]{display:none}
+.lead{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:end;justify-content:space-between;margin-bottom:14px}
+.lead p{margin:6px 0 0;color:var(--mut)}
+.btn{font:inherit;font-weight:700;font-size:16px;min-height:46px;padding:10px 16px;border-radius:10px;border:2px solid var(--navy);background:var(--card);color:var(--ink);cursor:pointer}
+:root .btn{border-color:light-dark(var(--navy),#5a6cb8)}
+.btn.red{background:var(--red);border-color:var(--red);color:#fff}
+.btn.sm{min-height:40px;padding:6px 10px;font-size:14px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.hs:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+/* drawing */
+.dwg{border:2px solid var(--line);border-radius:12px;overflow:auto;background:#fff;max-height:82vh}
+.dwg .in{position:relative;width:100%}
+.dwg.zoom .in{width:220%}
+.dwg img{display:block;width:100%;height:auto}
+.hs{position:absolute;border:2px solid var(--red);background:rgba(226,35,26,.12);border-radius:6px;cursor:pointer;padding:0}
+.hs:hover{background:rgba(226,35,26,.3)}
+.hs.row{border-color:transparent;background:transparent}
+.hs.row:hover{background:rgba(226,35,26,.18);border-color:var(--red)}
+@media (prefers-reduced-motion:no-preference){.hs:not(.row){animation:pl 2.4s ease-in-out infinite}@keyframes pl{50%{box-shadow:0 0 0 5px rgba(226,35,26,.25)}}}
+.hint{color:var(--mut);font-size:15px;margin:10px 0 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:18px}
+.tile{font:inherit;text-align:left;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:10px 12px;cursor:pointer;min-height:44px}
+.tile:hover{border-color:var(--red)}
+.tile b{font-family:"Exo 2";font-style:italic;font-weight:800;font-size:24px;color:light-dark(var(--navy),#fff);display:block}
+.tile span{display:block;font-size:14px;color:var(--mut)}
+.tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.kpi{background:var(--navy);color:#fff;border-radius:12px;padding:14px 16px}
+.kpi small{display:block;color:#c9d1ee;font-size:14px}
+.kpi b{font-family:"Exo 2";font-weight:800;font-size:30px;font-style:italic;line-height:1.1}
+.kpi.r{background:var(--red)}
+.kpi.r small{color:#ffe0de}
+.note{font-size:14px;color:var(--mut);margin-top:10px}
+/* dialog */
+dialog{border:0;border-radius:16px;padding:0;width:min(1100px,96vw);max-height:94vh;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(8,12,35,.7)}
+.dh{position:sticky;top:0;z-index:2;background:var(--navy);color:#fff;display:flex;gap:10px;align-items:center;padding:12px 16px}
+.dh h2{flex:1;color:#fff}
+.dh .btn{background:#fff;color:var(--navy);border-color:#fff}
+.db{padding:16px}
+.sheet{display:block;width:100%;border:2px solid var(--line);border-radius:10px;cursor:zoom-in;background:#fff}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:16px}
+.stages{display:grid;gap:8px;margin-top:8px}
+.st{display:grid;grid-template-columns:9.5em 1fr 4.2em;gap:8px;align-items:center;font-size:16px}
+.st .bar{height:22px;background:var(--navy2);border-radius:6px;overflow:hidden}
+.st .bar i{display:block;height:100%;border-radius:6px}
+.st b{text-align:right}
+.c0{background:#7d8bbd}.c1{background:#1b2a63}.c2{background:#5a6cb8}.c3{background:#e2231a}.c4{background:#f0a19c}
+:root .c1{background:light-dark(#1b2a63,#8ea0ea)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:12px}
+.facts div{border:2px solid var(--line);border-radius:10px;padding:8px 12px}
+.facts small{display:block;color:var(--mut);font-size:14px}
+.facts b{font-size:22px;font-family:"Exo 2";font-weight:800}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:var(--navy2);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{font-weight:700}
+.big{position:fixed;inset:0;z-index:50;background:#0b1230;overflow:auto;display:none}
+.big.on{display:block}
+.big img{width:250%;max-width:none;display:block;background:#fff}
+.big .btn{position:fixed;top:12px;right:12px;z-index:2;background:var(--red);color:#fff;border-color:var(--red)}
+/* calc */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;background:var(--navy2);border-radius:14px;padding:16px}
+label.f{display:grid;gap:4px;font-weight:700;font-size:15px}
+input,select{font:inherit;font-size:17px;min-height:46px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.wd{display:flex;flex-wrap:wrap;gap:6px}
+.wd label{display:inline-flex;align-items:center;gap:4px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;min-height:44px;background:var(--card);cursor:pointer;font-weight:600}
+.wd input{width:20px;min-height:20px;height:20px}
+.crew{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:12px}
+.rule{font-size:15px;color:var(--mut);margin:12px 0 0}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:18px 0}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.mo{border:2px solid var(--line);border-radius:14px;padding:14px;background:var(--card)}
+.mo h3{}
+.mo .row{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding:4px 0;font-size:16px}
+.mo .row b{white-space:nowrap}
+.prog{height:16px;background:var(--navy2);border-radius:8px;overflow:hidden;margin:8px 0}
+.prog i{display:block;height:100%;background:var(--red)}
+.load{display:grid;grid-template-columns:7.5em 1fr 3.4em;gap:6px;align-items:center;font-size:15px;margin-top:4px}
+.load .bar{height:12px;background:var(--navy2);border-radius:6px;overflow:hidden}
+.load .bar i{display:block;height:100%;background:light-dark(var(--navy),#8ea0ea)}
+details.m{border:2px solid var(--line);border-radius:12px;margin-top:10px;background:var(--card)}
+details.m summary{cursor:pointer;padding:12px 14px;font-weight:700;font-size:18px;min-height:48px}
+.days td input{width:3.6em;min-height:42px;padding:4px 6px;text-align:center}
+.days td{vertical-align:middle}
+.days tr.off td{opacity:.55}
+.days .acts{display:flex;gap:6px;flex-wrap:wrap}
+.days input[type=checkbox]{width:22px;height:22px;min-height:22px}
+.warn{background:light-dark(#fff1f0,#3a1220);border:2px solid var(--red);border-radius:12px;padding:10px 14px;margin-top:12px;font-weight:600}
+.warn:empty{display:none}
+.save{font-size:14px;color:var(--mut)}
+.pct{color:var(--ok);font-weight:700}
+#m-box{position:relative;height:min(78vh,760px);min-height:360px;border-radius:14px;overflow:hidden;background:linear-gradient(#e9f1fb,#bcd3ee);border:2px solid var(--line);touch-action:none}
+#m-box canvas{display:block;width:100%;height:100%}
+#m-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;font-weight:700;color:#1b2a63;font-size:18px;pointer-events:none}
+#m-box:fullscreen{height:100%;border-radius:0}
+@media(max-width:600px){#m-box{height:64vh}}
+#m-box.snap{height:auto;min-height:0;touch-action:auto;background:#fff}
+#m-sc{overflow:auto;max-height:85vh}
+#m-st{position:relative;padding-top:44px;width:100%}
+#m-sc.zoom #m-st{width:230%}
+#m-st img{display:block;width:100%;height:auto}
+#m-lbls2{position:absolute;left:0;right:0;bottom:0;top:44px}
+#m-lbls2.off{display:none}
+#m-st .lbl{transform:translate(-50%,calc(-100% - 22px))}
+@media(max-width:600px){#m-sc:not(.zoom) .lbl{font-size:10px;padding:2px 5px;min-height:0;border-width:1px;transform:translate(-50%,calc(-100% - 12px))}#m-sc:not(.zoom) .lbl::after{height:10px}#m-sc:not(.zoom) .lbl::before{top:calc(100% + 8px);width:6px;height:6px;border-width:1px}}
+#m-lbls{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#m-lbls.off{display:none}
+.lbl{position:absolute;left:0;top:0;pointer-events:auto;transform:translate(-50%,calc(-100% - 22px));font:800 15px/1 "Exo 2",Inter,sans-serif;font-style:italic;background:#e2231a;color:#fff;border:2px solid #fff;border-radius:999px;padding:7px 11px;min-height:34px;cursor:pointer;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.lbl::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:20px;background:#e2231a;transform:translateX(-1px)}
+.lbl::before{content:"";position:absolute;left:50%;top:calc(100% + 18px);width:8px;height:8px;border-radius:50%;background:#e2231a;border:2px solid #fff;transform:translateX(-6px)}
+.lbl.eq{background:#1b2a63}.lbl.eq::after{background:#1b2a63}.lbl.eq::before{background:#1b2a63}
+.lbl:hover,.lbl:focus-visible{background:#1b2a63;outline:none}.lbl.eq:hover,.lbl.eq:focus-visible{background:#e2231a}
+@media(max-width:600px){.lbl{font-size:13px;padding:5px 8px;min-height:28px}}
+.mo.now{border-color:var(--red)}
+.plan{font-size:14px;min-width:14em}.pl{margin:1px 0}
+.fact{margin-top:12px}
+footer{background:var(--navy);color:#c9d1ee;font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}
+.st{grid-template-columns:7.5em 1fr 3.8em;font-size:15px}.logo{width:60px;height:60px}}
+
+#lock{position:fixed;inset:0;background:#1b2a63;color:#fff;display:grid;place-items:center;padding:20px;z-index:99;overflow:auto}
+#lock form{width:min(380px,100%);text-align:center}
+#lock img{width:110px;height:110px;border-radius:50%;background:#fff;object-fit:contain;padding:6px}
+#lock h1{margin:14px 0 6px;font-size:36px;color:#fff}
+#lock p{color:#c9d1ee;margin:0 0 16px}
+#lock input{width:100%;font-size:18px;min-height:52px;padding:10px 14px;border-radius:8px;border:2px solid #3b4c8f;background:#fff;color:#141c33}
+#lock button{width:100%;margin-top:12px;font-weight:800;font-size:20px;min-height:52px;border:0;border-radius:8px;background:#e2231a;color:#fff;cursor:pointer}
+#lock .err{color:#ffb4ae;min-height:1.5em;margin-top:10px}
+#lock .hint{background:#fff;color:#1b2a63;border-radius:10px;padding:12px;margin-top:14px;font-size:15px;text-align:left}
+body.locked>header,body.locked>.stripe,body.locked>main,body.locked>footer{display:none}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body class="locked">
+<div id="lock"><form id="lf" autocomplete="off" onsubmit="return false"><img src="img/logo.jpg" alt="ТЕПЛОСНАБ-НС"><h1>ТЕПЛОСНАБ-НС</h1><p>Заказ «Актау 1 к-т». Введите пароль.</p>
+<input id="pw" type="password" placeholder="Пароль" aria-label="Пароль"><button type="submit">Войти</button><div class="err" id="err"></div>
+</form></div>
+<script>(function(){var PH=3237633401;
+function fnv(s){var h=2166136261,b=new TextEncoder().encode(s);for(var i=0;i<b.length;i++){h^=b[i];h=Math.imul(h,16777619)>>>0}return h}
+function un(){document.body.classList.remove('locked');var l=document.getElementById('lock');if(l)l.parentNode.removeChild(l)}
+try{if(localStorage.getItem('tsn-site-ok')===String(PH))document.addEventListener('DOMContentLoaded',un)}catch(e){}
+document.getElementById('lf').addEventListener('submit',function(e){e.preventDefault();var v=document.getElementById('pw').value.trim().toLowerCase().replace(/ё/g,'е');if(fnv(v)===PH){try{localStorage.setItem('tsn-site-ok',String(PH))}catch(e){}un()}else document.getElementById('err').textContent='Неверный пароль'})})();</script>
+<header><div class="band"><div class="wrap">
+<img class="logo" src="img/logo.jpg" alt="ТЕПЛОСНАБ-НС">
+<div class="t"><h1>ТЕПЛОСНАБ-НС</h1><p>Заказ «Актау 1 к-т» · 11 комплектов · нормы времени предварительные</p></div>
+<nav><a href="#model" id="nv-model">3D-модель</a><a href="#chertezh" id="nv-chertezh">Чертёж, лист 2</a><a href="#calc" id="nv-calc">Калькулятор ПТО</a></nav>
+</div></div></header>
+<div class="stripe"></div>
+
+<main>
+<section class="view band" id="v-model"><div class="wrap">
+<div class="lead"><div><h2>3D-модель комплекта</h2><p>Красные выноски — изделия цеха, синие — покупное оборудование (котлы, горелки, насосы). Нажмите на выноску, чтобы открыть карточку. Крутите модель пальцем или мышью, масштаб — двумя пальцами или колёсиком.</p></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="m-rot" type="button">Остановить вращение</button><button class="btn" id="m-reset" type="button">Исходный вид</button><button class="btn" id="m-lbl" type="button">Скрыть выноски</button><button class="btn" id="m-full" type="button">На весь экран</button></div></div>
+<div id="m-box"><div id="m-lbls"></div><div id="m-msg">Загружаю 3D-модель…</div></div>
+<p class="note" id="m-note">Модель из Inventor «Сборка 1-этап», упрощена для телефона (около 0,9 млн треугольников, 3 МБ). Цвета взяты из модели. Выноски поставлены по цветам и положению труб на листе 2.</p>
+</div></section>
+<section class="view band" id="v-chertezh" hidden><div class="wrap">
+<div class="lead"><div><h2>Сборочный чертёж, лист 2</h2><p>Нажмите на выноску изделия на чертеже или на строку таблицы, чтобы открыть его карточку.</p></div>
+<button class="btn" id="zbtn" type="button">Увеличить чертёж</button></div>
+<div class="dwg" id="dwg"><div class="in" id="dwgin"><img src="img/p-02.jpg" alt="Сборочный чертёж Актау 1 к-т, 3D вид" width="2482" height="1755"></div></div>
+<p class="hint">На телефоне удобнее выбрать изделие из списка ниже.</p>
+<div class="tiles" id="tiles"></div>
+<div class="tot" id="tot"></div>
+<p class="note">Масса указана без кранов, фильтров и клапанов. Время дано на 1 рабочего, нормы ориентировочные (лист 20 «Свод»).</p>
+</div></section>
+
+<section class="view band" id="v-calc" hidden><div class="wrap">
+<div class="lead"><div><h2>Калькулятор ПТО: план и факт</h2><p>Каждый день вносите, что сделано по факту. План на оставшиеся дни пересчитывается сам.</p></div>
+<span class="save" id="save">Сохранение…</span></div>
+<div class="kpis" id="kpis"></div>
+<div class="warn" id="warn"></div>
+
+<h2 style="margin-top:18px">Внести факт</h2>
+<form class="form fact" id="ff">
+<label class="f">Дата<input id="f-d" type="date"></label>
+<label class="f">Изделие<select id="f-i"></select></label>
+<label class="f">Сделано, шт.<input id="f-n" type="number" min="1" max="500" step="1" inputmode="numeric" value="1"></label>
+<div class="f" style="grid-column:1/-1"><b style="font-size:15px">Операции</b><div class="wd" id="f-ops"></div></div>
+<div style="grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap"><button class="btn red" type="submit">Добавить факт</button><span class="save" id="f-msg" style="align-self:center"></span></div>
+</form>
+<div id="journal"></div>
+
+<h2 style="margin-top:28px">Итоги по неделям</h2>
+<div class="months" id="weeks" style="margin-top:12px"></div>
+
+<h2 style="margin-top:28px">План по дням</h2>
+<p class="hint">План начинается со следующего дня после последнего факта. В каждой строке видно, какие изделия резать, прихватывать, варить и красить. Людей можно менять прямо в строке. «На завтра» копирует состав на следующий день, «Дальше» ставит его на все последующие дни, «Вых.» — нерабочий день. Кнопка «Сделано по плану» переносит план дня в факт.</p>
+<div class="lead" style="margin-top:10px"><span></span><button class="btn sm" id="reset" type="button">Сбросить изменения по дням</button></div>
+<div id="days"></div>
+
+<h2 style="margin-top:28px">Итоги по месяцам</h2>
+<div class="months" id="months" style="margin-top:12px"></div>
+
+<h2 style="margin-top:28px">Настройки</h2>
+<div class="form">
+<label class="f">Комплектов<input id="i-n" type="number" min="1" max="100" step="1" inputmode="numeric"></label>
+<label class="f">Дата начала<input id="i-start" type="date"></label>
+<label class="f">Смена, часов<input id="i-shift" type="number" min="1" max="24" step="0.5" inputmode="decimal"></label>
+<label class="f">Выработка, %<input id="i-eff" type="number" min="10" max="200" step="5" inputmode="numeric"></label>
+<label class="f">Порядок изготовления<select id="i-ord"><option value="kit">Комплект за комплектом</option><option value="item">Партиями по изделиям</option></select></label>
+<div class="f" style="grid-column:1/-1"><b style="font-size:15px">Рабочие дни недели</b><div class="wd" id="wd"></div></div>
+</div>
+<h3 style="margin-top:18px">Бригада по умолчанию</h3>
+<div class="crew" id="crew"></div>
+<p class="rule">Резчик: зачистка и резка. Слесарь-сборщик: сборка и прихватка (если слесаря нет или он не успевает, прихватывает сварщик). Сварщик: сварка швов. Маляр: покраска (если маляра нет, красит слесарь). Изделие не варят раньше, чем его прихватили, и не красят раньше, чем сварили.</p>
+</div></section>
+</main>
+<footer><div class="band"><div class="wrap"><b style="color:#fff;font-size:17px">Разработал: Туман Алия</b><br>ТОО «ТЕПЛОСНАБ-НС». Данные из комплекта чертежей «Актау 1 к-т», 20 листов (Inventor). Разраб. Туман А., пров. Лазыр С. Нормы времени предварительные.</div></div></footer>
+
+<dialog id="dlg"><div class="dh"><h2 id="d-t"></h2><button class="btn sm" id="d-x" type="button">Закрыть</button></div><div class="db" id="d-b"></div></dialog>
+<div class="big" id="big"><button class="btn" id="big-x" type="button">Закрыть</button><img id="big-i" alt=""></div>
+
+<script>
+{
+const ST=['Зачистка','Резка','Прихватка','Сварка','Покраска'];
+const STF=['Зачистка кромок и поверхности','Резка заготовок','Сборка и прихватка','Сварка швов','Покраска (грунт ГФ-021, 1 слой)'];
+// id, qty in kit, mass kg, sheet page, stages [зач,рез,прих,св,покр], callout box in PDF pt [x0,y0,x1,y1], table row [x0,y0,x1,y1]
+const I=[
+{id:'П-1',q:2,m:190,pg:3,s:[20,35,45,75,30],c:[925.7,510.7,960.9,523.5],r:[58,702,284,714],
+ cut:[['Труба 219×6,0 (ленточнопильный станок)',1,215,10],['Труба 273×7,0 (УШМ)',1,3551,25]],
+ w:[['Ш1','Труба поз. 2 + переход поз. 3',1,'С17-Р',30],['Ш2','Переход поз. 3 + труба поз. 1',1,'С17-Р',25],['Ш3','Труба поз. 1 + фланец поз. 4',1,'У45-Р ⊿6',20]]},
+{id:'П-2',q:2,m:185,pg:4,s:[20,25,25,30,30],c:[869.4,278.8,906.8,291.7],r:[58,716,284,728],
+ cut:[['Труба 273×7,0 (УШМ)',1,3449,25]],
+ w:[['Ш1','Труба поз. 1 + отвод поз. 2',1,'С17-Р',30]]},
+{id:'П-3',q:1,m:445,pg:5,s:[55,110,135,280,70],c:[331.2,33.8,368.6,46.7],r:[58,730,284,742],
+ cut:[['Труба 273×7,0 (УШМ)',1,1717,25],['Труба 273×7,0 (УШМ)',1,4164,25],['Труба 377×7,0 (УШМ)',2,340,60]],
+ w:[['Ш1','Отвод поз. 4 + труба поз. 1, 2',2,'С17-Р',60],['Ш2','Труба поз. 1, 2 + переход поз. 5',2,'С17-Р',60],['Ш3','Переход поз. 5 + труба поз. 3',2,'С17-Р',80],['Ш4','Труба поз. 3 + тройник поз. 6',2,'С17-Р',80]]},
+{id:'П-4',q:1,m:202,pg:6,s:[20,90,40,80,35],c:[233.1,94.4,271.4,107.1],r:[58,744,284,756],
+ cut:[['Труба 377×7,0 (УШМ)',1,927,30],['Труба 377×7,0 (УШМ)',1,1417,30],['Вырезка отверстия Ø377 (газовая резка)',1,'',30]],
+ w:[['Ш1','Труба поз. 1 + отвод поз. 3',1,'С17-Р',40],['Ш2','Отвод поз. 3 + труба поз. 2',1,'С17-Р',40]]},
+{id:'S-1',q:1,m:151,pg:7,s:[45,40,105,205,25],c:[227.5,348.7,262.7,361.5],r:[58,758,284,770],
+ cut:[['Труба 377×7,0 (УШМ)',1,199,30],['Труба 219×6,0 (ленточнопильный станок)',1,130,10]],
+ w:[['Ш1','Кран поз. 6 + труба поз. 1',1,'С17-Р',40],['Ш2','Труба поз. 1 + отвод поз. 3',1,'С17-Р',40],['Ш3','Отвод поз. 3 + отвод поз. 3',1,'С17-Р',40],['Ш4','Отвод поз. 3 + переход поз. 4',1,'С17-Р',40],['Ш5','Переход поз. 4 + труба поз. 2',1,'С17-Р',25],['Ш6','Труба поз. 2 + фланец поз. 5',1,'У45-Р ⊿6',20]]},
+{id:'S-2',q:1,m:153,pg:8,s:[45,70,105,205,25],c:[250.7,558.1,288.2,571.0],r:[58,772,284,784],
+ cut:[['Труба 377×7,0 (УШМ)',1,330,30],['Труба 377×7,0 (УШМ)',1,730,30],['Труба 219×6,0 (ленточнопильный станок)',1,100,10]],
+ w:[['Ш1','Кран поз. 7 + труба поз. 1',1,'С17-Р',40],['Ш2','Труба поз. 1 + отвод поз. 4',1,'С17-Р',40],['Ш3','Отвод поз. 4 + труба поз. 2',1,'С17-Р',40],['Ш4','Труба поз. 2 + переход поз. 5',1,'С17-Р',40],['Ш5','Переход поз. 5 + труба поз. 3',1,'С17-Р',25],['Ш6','Труба поз. 3 + фланец поз. 6',1,'У45-Р ⊿6',20]]},
+{id:'S-3',q:1,m:328,pg:9,s:[75,130,175,365,55],c:[264.2,373.5,301.7,386.3],r:[58,786,284,798],
+ cut:[['Труба 377×7,0 (УШМ)',1,240,30],['Труба 377×7,0 (УШМ)',1,450,30],['Труба 377×7,0 (УШМ)',1,165,30],['Труба 377×7,0 (УШМ)',1,1403,30],['Труба 219×6,0 (ленточнопильный станок)',1,100,10]],
+ w:[['Ш1','Переход поз. 7 + труба поз. 1',1,'С17-Р',40],['Ш2','Труба поз. 1 + отвод поз. 6',1,'С17-Р',40],['Ш3','Отвод поз. 6 + труба поз. 2',1,'С17-Р',40],['Ш4','Труба поз. 2 + кран поз. 9',1,'С17-Р',40],['Ш5','Кран поз. 9 + труба поз. 3',1,'С17-Р',40],['Ш6','Труба поз. 3 + отвод поз. 6',1,'С17-Р',40],['Ш7','Отвод поз. 6 + труба поз. 4',1,'С17-Р',40],['Ш8','Труба поз. 4 + отвод поз. 6',1,'С17-Р',40],['Ш9','Переход поз. 7 + труба поз. 5',1,'С17-Р',25],['Ш10','Труба поз. 5 + фланец поз. 8',1,'У45-Р ⊿6',20]]},
+{id:'S-4',q:1,m:394,pg:10,s:[85,160,220,435,65],c:[249.8,208.9,288.4,221.8],r:[58,800,284,812],
+ cut:[['Труба 377×7,0 (УШМ)',1,240,30],['Труба 377×7,0 (УШМ)',1,200,30],['Труба 377×7,0 (УШМ)',1,1117,30],['Труба 377×7,0 (УШМ)',1,378,30],['Труба 377×7,0 (УШМ)',1,476,30],['Труба 219×6,0 (ленточнопильный станок)',1,100,10]],
+ w:[['Ш1','Переход поз. 9 + труба поз. 1',1,'С17-Р',40],['Ш2','Труба поз. 1 + отвод поз. 7',1,'С17-Р',40],['Ш3','Отвод поз. 7 + труба поз. 2',1,'С17-Р',40],['Ш4','Труба поз. 3 + отвод поз. 7',1,'С17-Р',40],['Ш5','Отвод поз. 7 + труба поз. 4',1,'С17-Р',40],['Ш6','Труба поз. 4 + кран поз. 11',1,'С17-Р',40],['Ш7','Кран поз. 11 + труба поз. 5',1,'С17-Р',40],['Ш8','Труба поз. 5 + отвод поз. 7',1,'С17-Р',40],['Ш9','Переход поз. 9 + труба поз. 6',1,'С17-Р',25],['Ш10','Труба поз. 6 + фланец Ду200 поз. 10',1,'У45-Р ⊿6',20],['Ш11','Трубы поз. 2, 3 + фланцы Ду350 поз. 8',2,'У45-Р ⊿6',70]]},
+{id:'T-1',q:1,m:373,pg:11,s:[40,85,85,175,60],c:[419.0,601.5,454.5,614.4],r:[58,814,284,826],
+ cut:[['Труба 377×7,0 (УШМ)',1,637,30],['Труба 377×7,0 (УШМ)',1,3688,30],['Труба 273×7,0 (УШМ)',1,183,25]],
+ w:[['Ш1','Труба поз. 1 + отвод поз. 4',1,'С17-Р',40],['Ш2','Отвод поз. 4 + труба поз. 2',1,'С17-Р',40],['Ш3','Труба поз. 2 + переход поз. 5',1,'С17-Р',40],['Ш4','Переход поз. 5 + труба поз. 3',1,'С17-Р',30],['Ш5','Труба поз. 3 + фланец поз. 6',1,'У45-Р ⊿6',25]]},
+{id:'T-2',q:1,m:543,pg:12,s:[60,145,140,295,90],c:[560.9,530.0,598.1,542.7],r:[284,702,512,714],
+ cut:[['Труба 377×7,0 (УШМ)',1,3709,30],['Труба 377×7,0 (УШМ)',1,1518,30],['Труба 377×7,0 (УШМ)',1,201,30],['Труба 273×7,0 (УШМ)',1,87,25],['Фигурная резка торца поз. 1 под врезку Ø377',1,'',30]],
+ w:[['Ш1','Труба поз. 1 + отвод поз. 5',1,'С17-Р',40],['Ш2','Отвод поз. 5 + труба поз. 2',1,'С17-Р',40],['Ш3','Труба поз. 2 + отвод поз. 5',1,'С17-Р',40],['Ш4','Отвод поз. 5 + отвод поз. 5',1,'С17-Р',40],['Ш5','Отвод поз. 5 + труба поз. 3',1,'С17-Р',40],['Ш6','Труба поз. 3 + переход поз. 6',1,'С17-Р',40],['Ш7','Переход поз. 6 + труба поз. 4',1,'С17-Р',30],['Ш8','Труба поз. 4 + фланец поз. 7',1,'У45-Р ⊿6',25]]},
+{id:'T-3',q:1,m:277,pg:13,s:[50,145,120,255,45],c:[794.2,516.4,831.6,529.3],r:[284,716,512,728],
+ cut:[['Труба 273×7,0 (УШМ)',1,183,25],['Труба 377×7,0 (УШМ)',1,556,30],['Труба 377×7,0 (УШМ)',1,1835,30],['Труба 377×7,0 (УШМ)',1,431,30],['Фигурная резка торца поз. 4 под врезку Ø377',1,'',30]],
+ w:[['Ш1','Переход поз. 6 + труба поз. 1',1,'С17-Р',30],['Ш2','Переход поз. 6 + труба поз. 2',1,'С17-Р',40],['Ш3','Труба поз. 2 + кран поз. 8',1,'С17-Р',40],['Ш4','Кран поз. 8 + труба поз. 3',1,'С17-Р',40],['Ш5','Труба поз. 3 + отвод поз. 5',1,'С17-Р',40],['Ш6','Отвод поз. 5 + труба поз. 4',1,'С17-Р',40],['Ш7','Труба поз. 1 + фланец поз. 7',1,'У45-Р ⊿6',25]]},
+{id:'H-1',q:1,m:520,pg:14,s:[160,510,550,860,80],c:[846.9,602.8,882.4,615.7],r:[284,730,512,742],
+ cut:[['Труба 377×7,0 (УШМ)',1,2565,30],['Труба 273×7,0 (УШМ)',3,289,75],['Труба 273×7,0 (УШМ)',3,186,75],['Труба 273×7,0 (УШМ)',3,200,75],['Труба 273×7,0 (УШМ)',3,150,75],['Фигурная резка торца поз. 2 под врезку',3,'',75],['Вырезка отверстий Ø273 в коллекторе',3,'',75],['Вырезка отверстия Ø377 в коллекторе',1,'',30]],
+ w:[['Ш1','Труба поз. 1 + заглушка поз. 7',2,'С17-Р',80],['Ш2','Труба поз. 2 + кран поз. 11',3,'С17-Р',90],['Ш3','Кран поз. 11 + труба поз. 3',3,'С17-Р',90],['Ш4','Труба поз. 3 + отвод поз. 6',3,'С17-Р',90],['Ш5','Отвод поз. 6 + труба поз. 4',3,'С17-Р',90],['Ш6','Труба поз. 5 + переход поз. 9',3,'С17-Р',90],['Ш7','Трубы поз. 4, 5 + фланец Ду250 поз. 8',6,'У45-Р ⊿6',150],['Ш8','Переход поз. 9 + фланец Ду125 поз. 10',3,'У45-Р ⊿6',45],['Ш9','Врезка трубы поз. 2 в коллектор поз. 1',3,'угловой ⊿6',135]]},
+{id:'H-2',q:1,m:405,pg:15,s:[145,463,445,707,60],c:[492.8,619.7,530.5,632.6],r:[284,744,512,756],
+ cut:[['Труба 377×7,0 (УШМ)',1,2565,30],['Труба 273×7,0 (УШМ)',3,328,75],['Труба 273×7,0 (УШМ)',3,160,75],['Труба 273×7,0 (УШМ)',3,102,75],['Труба 108×5,0 (ленточнопильный станок)',3,100,18],['Фигурная резка торца поз. 2 под врезку',3,'',75],['Вырезка отверстий Ø273 в коллекторе',3,'',75],['Вырезка отверстий Ø219 в коллекторе',2,'',40]],
+ w:[['Ш1','Труба поз. 1 + заглушка поз. 6',2,'С17-Р',80],['Ш2','Труба поз. 2 + кран поз. 10',3,'С17-Р',90],['Ш3','Кран поз. 10 + труба поз. 3',3,'С17-Р',90],['Ш4','Труба поз. 4 + переход поз. 8',3,'С17-Р',90],['Ш5','Переход поз. 8 + труба поз. 5',3,'С17-Р',36],['Ш6','Трубы поз. 3, 4 + фланец Ду250 поз. 7',6,'У45-Р ⊿6',150],['Ш7','Труба поз. 5 + фланец Ду100 поз. 9',3,'У45-Р ⊿6',36],['Ш8','Врезка трубы поз. 2 в коллектор поз. 1',3,'угловой ⊿6',135]]},
+{id:'Э-1',q:2,m:17,pg:16,s:[10,23,15,15,10],c:[514.6,252.5,550.1,265.4],r:[284,758,512,770],
+ cut:[['Труба 133×5,0 (ленточнопильный станок)',1,750,8],['Фигурная резка торца под врезку в Ду273',1,'',15]],
+ w:[['Ш1','Труба поз. 1 + фланец Ду125 поз. 2',1,'У45-Р ⊿6',15]],note:'Лист общий для Э-1 и Э-2. Врезку на трубу Ду273 сварить при монтаже.'},
+{id:'Э-2',q:2,m:26,pg:16,s:[10,23,15,15,10],c:[299.0,148.0,336.3,160.8],r:null,
+ cut:[['Труба 133×5,0 (ленточнопильный станок)',1,1320,8],['Фигурная резка торца под врезку в Ду273',1,'',15]],
+ w:[['Ш1','Труба поз. 1 + фланец Ду125 поз. 2',1,'У45-Р ⊿6',15]],note:'Лист общий для Э-1 и Э-2. Врезку на трубу Ду273 сварить при монтаже.'},
+{id:'Э-3',q:1,m:268,pg:17,s:[40,90,135,185,50],c:[773.3,360.7,810.7,373.6],r:[284,772,512,784],
+ cut:[['Труба 273×6,0 (УШМ)',1,4103,25],['Труба 273×6,0 (УШМ)',1,721,25],['Труба 219×6,0 (ленточнопильный станок)',1,100,10],['Труба 219×6,0 (ленточнопильный станок)',1,200,10],['Фигурная резка торца поз. 4 под врезку в Ду377',1,'',20]],
+ w:[['Ш1','Заглушка поз. 6 + труба поз. 1',1,'С17-Р',30],['Ш2','Труба поз. 1 + отвод поз. 7',1,'С17-Р',30],['Ш3','Отвод поз. 7 + труба поз. 2',1,'С17-Р',30],['Ш4','Труба поз. 2 + переход поз. 5',1,'С17-Р',30],['Ш5','Переход поз. 5 + труба поз. 3',1,'С17-Р',25],['Ш6','Трубы поз. 3, 4 + фланец Ду200 поз. 8',2,'У45-Р ⊿6',40]]},
+{id:'Э-4',q:1,m:467,pg:18,s:[50,115,165,245,85],c:[227.0,133.8,265.2,146.5],r:[284,786,512,798],
+ cut:[['Труба 273×6,0 (УШМ)',1,8303,25],['Труба 273×6,0 (УШМ)',1,246,25],['Труба 273×6,0 (УШМ)',1,635,25],['Труба 219×6,0 (ленточнопильный станок)',1,100,10],['Труба 219×6,0 (ленточнопильный станок)',1,200,10],['Фигурная резка торца поз. 5 под врезку в Ду377',1,'',20]],
+ w:[['Ш1','Заглушка поз. 7 + труба поз. 1',1,'С17-Р',30],['Ш2','Труба поз. 1 + отвод поз. 8',1,'С17-Р',30],['Ш3','Отвод поз. 8 + труба поз. 2',1,'С17-Р',30],['Ш4','Труба поз. 2 + отвод поз. 8',1,'С17-Р',30],['Ш5','Отвод поз. 8 + труба поз. 3',1,'С17-Р',30],['Ш6','Труба поз. 3 + переход поз. 6',1,'С17-Р',30],['Ш7','Переход поз. 6 + труба поз. 4',1,'С17-Р',25],['Ш8','Трубы поз. 4, 5 + фланец Ду200 поз. 9',2,'У45-Р ⊿6',40]]},
+{id:'Рама К4',q:1,m:141,pg:19,s:[30,171,60,120,45],c:[463.0,645.4,515.5,658.1],r:[284,800,512,812],
+ cut:[['Швеллер 10П (ленточнопильный станок)',6,890,30],['Швеллер 10П (ленточнопильный станок)',1,2352,5],['Двутавр 15К2 (ленточнопильный станок)',1,2352,10],['Вырез полок на концах швеллеров поз. 1 (сеч. В-В)',12,'',60],['Сверление отверстий Ø19 и Ø24','~22','',66]],
+ w:[['Ш1','Швеллер поз. 1 + двутавр поз. 3',6,'ГОСТ 5264-80-Т3 ⊿5',60],['Ш2','Швеллер поз. 1 + швеллер поз. 2',6,'ГОСТ 5264-80-Т3 ⊿5',60]],gost:'ГОСТ 5264-80'}
+];
+const PW=1191,PH=842;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=n=>Math.round(n).toLocaleString('ru-RU');
+const hm=min=>{min=Math.round(min);const h=Math.floor(min/60),m=min%60;return h?(h+' ч'+(m?' '+String(m).padStart(2,'0')+' мин':'')):m+' мин'};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+I.forEach(x=>x.t=sum(x.s));
+const KIT=[0,1,2,3,4].map(k=>sum(I.map(x=>x.s[k]*x.q)));
+const KITT=sum(KIT), KITM=sum(I.map(x=>x.m*x.q));
+
+/* ---------- drawing ---------- */
+const box=(b,cls,x)=>{const p=cls==='row'?0:5;return `<button type="button" class="hs ${cls}" data-i="${x}" aria-label="Открыть ${esc(I[x].id)}" style="left:${(b[0]-p)/PW*100}%;top:${(b[1]-p)/PH*100}%;width:${(b[2]-b[0]+2*p)/PW*100}%;height:${(b[3]-b[1]+2*p)/PH*100}%"></button>`};
+$('dwgin').insertAdjacentHTML('beforeend',I.map((x,i)=>box(x.c,'',i)+(x.r?box(x.r,'row',i):'')).join(''));
+$('tiles').innerHTML=I.map((x,i)=>`<button type="button" class="tile" data-i="${i}"><b>${esc(x.id)}</b><span>${x.q} шт. в к-те · ${x.m} кг</span><span>${hm(x.t)} на 1 шт.</span></button>`).join('');
+$('tot').innerHTML=`<div class="kpi"><small>На 1 комплект (22 шт.)</small><b>${hm(KITT)}</b><small>${nf(KITT)} мин · ≈${(KITM/1000).toLocaleString('ru-RU',{maximumFractionDigits:1})} т</small></div>
+<div class="kpi r"><small>На 11 комплектов (242 шт.)</small><b>${hm(KITT*11)}</b><small>${nf(KITT*11)} мин · ≈${(KITM*11/1000).toLocaleString('ru-RU',{maximumFractionDigits:1})} т</small></div>
+<div class="kpi"><small>По этапам на 1 к-т</small><b style="font-size:20px">${ST.map((s,k)=>s+' '+hm(KIT[k])).join('<br>')}</b></div>`;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t)openCard(+t.dataset.i)});
+$('zbtn').onclick=()=>{const z=$('dwg').classList.toggle('zoom');$('zbtn').textContent=z?'Уменьшить чертёж':'Увеличить чертёж'};
+
+/* ---------- card ---------- */
+const dlg=$('dlg');
+function openCard(i){
+ const x=I[i],img=`img/s-${String(x.pg).padStart(2,'0')}.jpg`,mx=Math.max(...x.s);
+ $('d-t').textContent='Изделие '+x.id;
+ const pre=x.gost?'':'ГОСТ 16037-80-';
+ $('d-b').innerHTML=`
+ <div class="facts">
+  <div><small>В 1 комплекте</small><b>${x.q} шт.</b></div>
+  <div><small>Масса 1 шт.</small><b>≈${x.m} кг</b></div>
+  <div><small>Время на 1 шт.</small><b>${hm(x.t)}</b></div>
+  <div><small>На 1 комплект</small><b>${hm(x.t*x.q)}</b></div>
+  <div><small>На 11 комплектов</small><b>${hm(x.t*x.q*11)}</b></div>
+ </div>
+ <div class="g2">
+  <div><h3>Техпроцесс на 1 шт.</h3><div class="stages">${x.s.map((v,k)=>`<div class="st"><span>${k+1}. ${ST[k]}</span><span class="bar"><i class="c${k}" style="width:${v/mx*100}%"></i></span><b>${v} мин</b></div>`).join('')}</div>
+   <p class="note">${STF.join(' → ')}. Итого ${x.t} мин (${hm(x.t)}), 1 чел.${x.note?'<br>'+esc(x.note):''}</p></div>
+  <div><h3>Лист ${x.pg} из 20</h3><img class="sheet" id="sheet" src="${img}" alt="Лист изделия ${esc(x.id)}" loading="lazy"><p class="note">Нажмите на лист, чтобы рассмотреть крупно.</p></div>
+ </div>
+ <h3 style="margin-top:18px">Резка заготовок (на 1 изделие)</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Наименование</th><th class="n">Кол.</th><th class="n">Длина, мм</th><th class="n">Время, мин</th></tr></thead>
+ <tbody>${x.cut.map(r=>`<tr><td>${esc(r[0])}</td><td class="n">${esc(r[1])}</td><td class="n">${esc(r[2])}</td><td class="n">${r[3]}</td></tr>`).join('')}</tbody>
+ <tfoot><tr><td>Итого</td><td></td><td></td><td class="n">${sum(x.cut.map(r=>r[3]))} мин</td></tr></tfoot></table></div>
+ <h3 style="margin-top:18px">Сварка (на 1 изделие)</h3>
+ <div class="scroll"><table class="stack"><thead><tr><th>Шов</th><th>Соединение</th><th class="n">Кол.</th><th>Обозначение</th><th class="n">Время, мин</th></tr></thead>
+ <tbody>${x.w.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${r[2]}</td><td>${esc((r[3].startsWith('ГОСТ')||r[3].startsWith('угл')?'':pre)+r[3])}</td><td class="n">${r[4]}</td></tr>`).join('')}</tbody>
+ <tfoot><tr><td>Итого</td><td></td><td class="n">${sum(x.w.map(r=>r[2]))}</td><td></td><td class="n">${sum(x.w.map(r=>r[4]))} мин</td></tr></tfoot></table></div>`;
+ $('sheet').onclick=()=>{$('big-i').src=img;$('big').classList.add('on');$('big-x').focus()};
+ if(!dlg.open)dlg.showModal();
+ $('d-b').scrollTop=0;dlg.scrollTop=0;
+}
+const EQ={kotel:{t:'Котёл водогрейный трёхходовой HGW 19200',d:'Котел водогрейный трехходовой HGW 19200  Q=19200 кВт с c-мой управления, со встроенным экономайзером BBS, Германия',f:[['Мощность','19 200 кВт'],['На модели','2 котла: 1.1 и 1.2'],['Экономайзер','встроенный, BBS (Германия)']]},
+gor:{t:'Горелка газовая WKG 80/3-A ZM-NR',d:'Горелка газовая  для работы на природном газе WKG 80/3-A ZM-NR со шкафом управления, вентиляторной станцией',f:[['Топливо','природный газ'],['На модели','по 1 на каждый котёл']]},
+nas:{t:'Насос Etanorm SYT ETNY125-100-200',d:'Насос Etanorm  SYT ETNY125-100-200 SG DB08LD305502B',f:[['Установка','на раме К4'],['На модели','3 насоса']]}};
+window.aktauEq=(k,name)=>{const e=EQ[k];if(!e)return;$('d-t').textContent=name;
+ $('d-b').innerHTML=`<h3>${esc(e.t)}</h3><p style="font-size:18px">${esc(e.d)}</p><div class="facts">${e.f.map(x=>`<div><small>${esc(x[0])}</small><b style="font-size:19px">${esc(x[1])}</b></div>`).join('')}</div>
+ <p class="note">Покупное оборудование. В цехе не изготавливается, в трудоёмкость и массу комплекта не входит.</p>
+ <div class="kpi" style="margin-top:14px"><small>1 комплект</small><b style="font-size:20px">Котел водогрейный трехходовой HGW 38400 Q=38400 кВт с c-мой управления, со встроенным экономайзером</b></div>`;
+ if(!dlg.open)dlg.showModal()};
+window.aktauOpen=id=>{const i=I.findIndex(x=>x.id===id);if(i>=0)openCard(i)};
+$('d-x').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('big-x').onclick=()=>$('big').classList.remove('on');
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('big').classList.contains('on')){e.preventDefault();$('big').classList.remove('on')}});
+
+/* ---------- routing ---------- */
+function route(){const v=location.hash==='#calc'?'calc':location.hash==='#chertezh'?'chertezh':'model';if(v==='model')dispatchEvent(new Event('show3d'));for(const n of['chertezh','model','calc']){$('v-'+n).hidden=n!==v;$('nv-'+n).setAttribute('aria-current',n===v)}if(v==='calc')renderCalc()}
+addEventListener('hashchange',route);
+
+/* ---------- calculator ---------- */
+const PR=[{k:'r',n:'Резчик',p:'резчики'},{k:'s',n:'Сварщик',p:'сварщики'},{k:'l',n:'Слесарь-сборщик',p:'слесари'},{k:'m',n:'Маляр',p:'маляры'}];
+const OPS=['Резка и зачистка','Прихватка','Сварка','Покраска'];
+const OPV=['режут','прихватывают','варят','красят'];
+const UM=[0,1,2,3].map(p=>I.map(x=>p===0?x.s[0]+x.s[1]:x.s[p+1]));
+const KP=[0,1,2,3].map(p=>sum(I.map((x,i)=>UM[p][i]*x.q)));
+const WDN=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,(b||1)-1,c||1)};
+const addD=(k,n)=>{const d=parse(k);d.setDate(d.getDate()+n);return key(d)};
+const monday=k=>{const d=parse(k);d.setDate(d.getDate()-(d.getDay()+6)%7);return key(d)};
+const today=key(new Date());
+const IDX=Object.fromEntries(I.map((x,i)=>[x.id,i]));
+let S={n:11,start:today,shift:8,eff:100,ord:'kit',wd:[1,1,1,1,1,0,0],crew:{r:2,s:2,l:1,m:1},days:{},facts:[]};
+const LS='aktau-plan-v1';
+function norm(o){const d=JSON.parse(JSON.stringify(S));if(o&&typeof o==='object'){for(const k of['n','start','shift','eff','ord'])if(o[k]!=null)d[k]=o[k];if(Array.isArray(o.wd)&&o.wd.length===7)d.wd=o.wd.map(v=>v?1:0);if(o.crew)for(const p of PR)d.crew[p.k]=Math.max(0,+o.crew[p.k]||0);if(o.days&&typeof o.days==='object')d.days=o.days;
+ if(Array.isArray(o.facts))d.facts=o.facts.filter(f=>f&&IDX[f.i]!=null&&Array.isArray(f.op)&&/^\d{4}-\d\d-\d\d$/.test(f.d)).map(f=>({id:String(f.id||Math.random()),d:f.d,i:f.i,op:f.op.filter(p=>p>=0&&p<4),n:Math.max(0,+f.n||0)}))}
+ if(d.ord!=='item')d.ord='kit';return d}
+try{const s=localStorage.getItem(LS);if(s)S=norm(JSON.parse(s))}catch(e){}
+
+const fmtD=d=>WDN[(d.getDay()+6)%7]+' '+pad(d.getDate())+'.'+pad(d.getMonth()+1);
+const fmtS=k=>{const d=parse(k);return pad(d.getDate())+'.'+pad(d.getMonth()+1)};
+const fmtDL=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+const mon=d=>{const t=d.toLocaleDateString('ru-RU',{month:'long',year:'numeric'}).replace(' г.','');return t[0].toUpperCase()+t.slice(1)};
+const pc=v=>(Math.round(v*1000)/10).toLocaleString('ru-RU')+' %';
+const u1=v=>{const r=Math.round(v*10)/10;return r.toLocaleString('ru-RU')};
+const kitsOf=pt=>Math.min(...I.map((x,i)=>Math.floor((pt[i]+1e-6)/(x.q))));
+
+function crewOf(k){const o=S.days[k];return o?{r:+o.r||0,s:+o.s||0,l:+o.l||0,m:+o.m||0,off:!!o.off}:{...S.crew,off:false}}
+function capMin(){return Math.max(.5,+S.shift||8)*60*Math.max(.1,(+S.eff||100)/100)}
+// fact totals per op per item (units), capped
+function factTot(upTo){const N=S.n,F=[0,1,2,3].map(()=>I.map(()=>0));for(const f of S.facts){if(upTo&&f.d>upTo)continue;const i=IDX[f.i];for(const p of f.op)F[p][i]+=f.n}
+ for(const p of[0,1,2,3])I.forEach((x,i)=>F[p][i]=Math.min(F[p][i],x.q*N));return F}
+function simulate(){
+ const N=Math.max(1,+S.n||1),cap=capMin();
+ const B=[];if(S.ord==='item')I.forEach((x,i)=>B.push({i,u:x.q*N,d:[0,0,0,0]}));else for(let k=0;k<N;k++)I.forEach((x,i)=>B.push({i,u:x.q,d:[0,0,0,0]}));
+ const F=factTot();
+ for(const p of[0,1,2,3])I.forEach((x,i)=>{let rem=F[p][i];for(const b of B)if(b.i===i){const t=Math.min(b.u,rem);b.d[p]=t*UM[p][i];rem-=t}});
+ const tot=sum(KP)*N;const doneAll=()=>sum(B.map(b=>sum(b.d)));const factDone=doneAll();
+ const painted=()=>{const a=I.map(()=>0);for(const b of B)a[b.i]+=b.d[3]/UM[3][b.i];return a};
+ const lastFact=S.facts.reduce((m,f)=>f.d>m?f.d:m,'');
+ let sk=S.start||today;if(lastFact&&lastFact>=sk)sk=addD(lastFact,1);
+ const days=[];let d=parse(sk),guard=0,end=tot-factDone<.5?{k:lastFact||sk,d:parse(lastFact||sk)}:null;
+ while(!end&&guard++<1100){
+  const k=key(d),c=crewOf(k);
+  if(S.wd[(d.getDay()+6)%7]||S.days[k]){
+   const row={k,d:new Date(d),c,use:{r:0,s:0,l:0,m:0},av:{r:0,s:0,l:0,m:0},did:[0,1,2,3].map(()=>I.map(()=>0))};
+   if(!c.off){
+    const av={r:c.r*cap,s:c.s*cap,l:c.l*cap,m:c.m*cap};row.av={...av};
+    const take=(w,p)=>{for(const b of B){if(av[w]<1e-9)return;const lim=(p===0?b.u:b.d[p-1]/UM[p-1][b.i])*UM[p][b.i]-b.d[p];if(lim<=1e-9)continue;const v=Math.min(av[w],lim);av[w]-=v;row.use[w]+=v;b.d[p]+=v;row.did[p][b.i]+=v}};
+    for(let it=0;it<3;it++){take('r',0);take('l',1);take('s',2);take('s',1);take('s',2);take('m',3);take('l',3)}
+   }
+   row.done=doneAll();row.pt=painted();days.push(row);
+   if(tot-row.done<.5)end=row;
+  }
+  d.setDate(d.getDate()+1);
+ }
+ return {N,tot,days,end,cap,factDone,sk,lastFact,B};
+}
+// steady pace (kits/week) for a crew
+function pace(c){const wd=sum(S.wd)||5,cap=capMin()*wd,C={r:c.r*cap,s:c.s*cap,l:c.l*cap,m:c.m*cap};
+ const ok=x=>{if(KP[0]*x>C.r+1e-6||KP[2]*x>C.s+1e-6)return false;const sl=C.s-KP[2]*x;const lt=Math.max(0,KP[1]*x-sl);if(lt>C.l+1e-6)return false;return KP[3]*x<=C.m+C.l-lt+1e-6};
+ let lo=0,hi=100;for(let j=0;j<50;j++){const m=(lo+hi)/2;ok(m)?lo=m:hi=m}return lo}
+function bottleneck(c){const wd=sum(S.wd)||5,cap=capMin()*wd;const r=[['резчики',c.r*cap/KP[0]],['сварщики',c.s*cap/KP[2]],['сварщики и слесари',(c.s+c.l)*cap/(KP[1]+KP[2])],['маляры и слесари',(c.m+c.l)*cap/KP[3]]];r.sort((a,b)=>a[1]-b[1]);return r[0][0]}
+
+function buildForm(){
+ $('i-n').value=S.n;$('i-start').value=S.start;$('i-shift').value=S.shift;$('i-eff').value=S.eff;$('i-ord').value=S.ord;
+ $('wd').innerHTML=WDN.map((w,i)=>`<label><input type="checkbox" id="wd-${i}" ${S.wd[i]?'checked':''}>${w}</label>`).join('');
+ $('crew').innerHTML=PR.map(p=>`<label class="f">${p.n}<input id="c-${p.k}" type="number" min="0" max="50" step="1" inputmode="numeric" value="${S.crew[p.k]}"></label>`).join('');
+}
+function buildFactForm(){
+ $('f-i').innerHTML=I.map(x=>`<option value="${esc(x.id)}">${esc(x.id)}</option>`).join('');
+ $('f-ops').innerHTML=OPS.map((o,p)=>`<label><input type="checkbox" id="f-op${p}" ${p===0||p===2?'checked':''}>${o}</label>`).join('')+`<label><input type="checkbox" id="f-all">Всё готово (4 операции)</label>`;
+ $('f-d').value=today;
+ $('f-all').onchange=e=>{for(let p=0;p<4;p++)$('f-op'+p).checked=e.target.checked};
+}
+$('ff').addEventListener('submit',e=>{e.preventDefault();const op=[0,1,2,3].filter(p=>$('f-op'+p).checked),n=Math.round(+$('f-n').value||0);
+ if(!op.length||n<=0){$('f-msg').textContent='Выберите операцию и количество.';return}
+ const d=$('f-d').value||today;S.facts.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),d,i:$('f-i').value,op,n});
+ $('f-msg').textContent=`Добавлено: ${$('f-i').value}, ${n} шт., ${fmtS(d)}`;commit()});
+
+function plannedList(row){return [0,1,2,3].map(p=>{const a=I.map((x,i)=>[x.id,row.did[p][i]/UM[p][i]]).filter(v=>v[1]>.05);return a.length?`<div class="pl"><b>${OPS[p]}:</b> ${a.map(v=>esc(v[0])+' ×'+u1(v[1])).join(', ')}</div>`:''}).join('')}
+
+function renderCalc(){
+ const R=simulate(),f=document.activeElement?.id,N=R.N;
+ const FT=factTot(),fPainted=FT[3],fKits=kitsOf(fPainted),fItems=Math.round(sum(fPainted));
+ const warn=[];
+ if(!R.end)warn.push('За 3 года работа не закончится: добавьте людей нужных профессий.');
+ if(S.crew.r===0)warn.push('Без резчиков нельзя начать: резка и зачистка идут первыми.');
+ if(S.crew.s===0)warn.push('Без сварщиков сварка не выполняется.');
+ const over=I.filter((x,i)=>S.facts.some(f=>f.i===x.id)&&[0,1,2,3].some(p=>{let s0=0;for(const f of S.facts)if(f.i===x.id&&f.op.includes(p))s0+=f.n;return s0>x.q*N}));
+ if(over.length)warn.push('По факту внесено больше, чем нужно на заказ: '+over.map(x=>x.id).join(', ')+'.');
+ $('warn').textContent=warn.join(' ');
+ const pw=pace(S.crew);
+ const wk7=addD(today,-6);const f7=sum(S.facts.filter(f=>f.d>=wk7&&f.d<=today).map(f=>sum(f.op.map(p=>UM[p][IDX[f.i]]))*f.n));
+ $('kpis').innerHTML=`<div class="kpi r"><small>Закончим</small><b>${R.end?fmtDL(R.end.d):'—'}</b><small>${R.days.filter(x=>!x.c.off).length} раб. дн. по плану с ${fmtDL(parse(R.sk))}</small></div>
+ <div class="kpi"><small>Готово по факту (окрашено)</small><b>${fItems} из ${N*22} изд.</b><small>${fKits} из ${N} комплектов · ${pc(R.factDone/R.tot)} работы</small></div>
+ <div class="kpi"><small>Осталось сделать</small><b>${hm(R.tot-R.factDone)}</b><small>${nf((R.tot-R.factDone)/60)} чел.-ч из ${nf(R.tot/60)}</small></div>
+ <div class="kpi"><small>За неделю при бригаде ${S.crew.r}+${S.crew.s}+${S.crew.l}+${S.crew.m}</small><b>≈${u1(pw)} к-т</b><small>≈${Math.floor(pw*22)} изделий · узкое место: ${bottleneck(S.crew)}</small></div>
+ <div class="kpi"><small>Темп по факту, последние 7 дней</small><b>≈${u1(f7/(sum(KP)))} к-т</b><small>${nf(f7/60)} ч работы внесено</small></div>`;
+ // journal
+ const byD=new Map();[...S.facts].sort((a,b)=>b.d.localeCompare(a.d)).forEach(f=>{if(!byD.has(f.d))byD.set(f.d,[]);byD.get(f.d).push(f)});
+ $('journal').innerHTML=byD.size?`<details class="m" open><summary>Журнал факта · записей: ${S.facts.length}</summary><div class="scroll"><table class="stack"><thead><tr><th>Дата</th><th>Изделие</th><th>Операции</th><th class="n">Шт.</th><th class="n">Часов</th><th></th></tr></thead><tbody>${[...byD.values()].flat().map(f=>`<tr><td>${fmtD(parse(f.d))}</td><td><b>${esc(f.i)}</b></td><td>${f.op.length===4?'Всё (готово)':f.op.map(p=>OPS[p]).join(', ')}</td><td class="n">${f.n}</td><td class="n">${u1(sum(f.op.map(p=>UM[p][IDX[f.i]]))*f.n/60)}</td><td><button type="button" class="btn sm" data-del="${esc(f.id)}">Удалить</button></td></tr>`).join('')}</tbody></table></div></details>`:'<p class="hint">Факта пока нет. Внесите первый день, например: П-1, резка и сварка, 4 шт.</p>';
+ // weeks
+ const W=new Map();const wk=k=>{const m=monday(k);if(!W.has(m))W.set(m,{m,fh:0,ph:0,fit:0,pit:I.map(()=>0),fitems:I.map(()=>0),end:null});return W.get(m)};
+ for(const f of S.facts){const w=wk(f.d);w.fh+=sum(f.op.map(p=>UM[p][IDX[f.i]]))*f.n;if(f.op.includes(3))w.fitems[IDX[f.i]]+=f.n}
+ let prevPt=fPainted.slice();
+ for(const x of R.days){const w=wk(x.k);w.ph+=sum(x.did.map(a=>sum(a)));I.forEach((y,i)=>{w.pit[i]+=x.pt[i]-prevPt[i]});prevPt=x.pt;w.end=x}
+ const ws=[...W.values()].sort((a,b)=>a.m.localeCompare(b.m));
+ $('weeks').innerHTML=ws.slice(0,60).map(w=>{const fi=sum(w.fitems),pi=sum(w.pit),endK=w.end?kitsOf(w.end.pt):kitsOf(factTot(addD(w.m,6))[3]);const isNow=w.m===monday(today);
+  const list=a=>I.map((x,i)=>[x.id,a[i]]).filter(v=>v[1]>.05).map(v=>esc(v[0])+' ×'+u1(v[1])).join(', ');
+  return `<div class="mo${isNow?' now':''}"><h3>${fmtS(w.m)} – ${fmtS(addD(w.m,6))}${isNow?' · эта неделя':''}</h3>
+  ${w.fh?`<div class="row"><span>Факт: сделано работы</span><b>${nf(w.fh/60)} ч</b></div><div class="row"><span>Факт: окрашено изделий</span><b class="pct">${u1(fi)}</b></div>${fi?`<p class="note" style="margin:4px 0">${list(w.fitems)}</p>`:''}`:''}
+  ${w.ph?`<div class="row"><span>План: работы</span><b>${nf(w.ph/60)} ч</b></div><div class="row"><span>План: будет готово изделий</span><b>${u1(pi)}</b></div>${pi>.05?`<p class="note" style="margin:4px 0">${list(w.pit)}</p>`:''}`:''}
+  <div class="row"><span>Комплектов готово к концу недели</span><b>${endK} из ${N}</b></div></div>`}).join('');
+ // months
+ const M=new Map();const mk=k=>{const m=k.slice(0,7);if(!M.has(m))M.set(m,{d:parse(m+'-01'),days:0,fact:0,did:0,av:{r:0,s:0,l:0,m:0},use:{r:0,s:0,l:0,m:0},jobs:[0,0,0,0],last:null});return M.get(m)};
+ for(const f of S.facts){const m=mk(f.d);for(const p of f.op){const v=UM[p][IDX[f.i]]*f.n;m.fact+=v;m.jobs[p]+=v}}
+ for(const x of R.days){const m=mk(x.k);if(!x.c.off&&(x.av.r+x.av.s+x.av.l+x.av.m)>0)m.days++;for(const p of PR){m.av[p.k]+=x.av[p.k];m.use[p.k]+=x.use[p.k]}x.did.forEach((a,p)=>{const v=sum(a);m.jobs[p]+=v;m.did+=v});m.last=x}
+ let cum=0;const fByM=[...M.entries()].sort((a,b)=>a[0].localeCompare(b[0]));
+ $('months').innerHTML=fByM.map(([k,m])=>{cum+=m.fact+m.did;const kits=m.last?kitsOf(m.last.pt):kitsOf(factTot(k+'-31')[3]);
+  return `<div class="mo"><h3>${mon(m.d)}</h3><div class="prog"><i style="width:${Math.min(100,cum/R.tot*100)}%"></i></div>
+  <div class="row"><span>Рабочих дней по плану</span><b>${m.days}</b></div>
+  ${m.fact?`<div class="row"><span>Сделано по факту</span><b class="pct">${nf(m.fact/60)} ч</b></div>`:''}
+  <div class="row"><span>По плану</span><b>${nf(m.did/60)} ч</b></div>
+  ${OPS.map((o,p)=>`<div class="row"><span>· ${o.toLowerCase()}</span><b>${nf(m.jobs[p]/60)} ч</b></div>`).join('')}
+  <div class="row"><span>Готово на конец месяца</span><b class="pct">${pc(Math.min(1,cum/R.tot))}</b></div>
+  <div class="row"><span>Готовых комплектов</span><b>${kits} из ${N}</b></div>
+  <div class="row"><span>Осталось</span><b>${nf(Math.max(0,R.tot-cum)/60)} ч</b></div>
+  ${m.days?`<div style="margin-top:8px;font-weight:700;font-size:15px">Загрузка по плану</div>${PR.map(p=>{const v=m.av[p.k]?m.use[p.k]/m.av[p.k]:0;return `<div class="load"><span>${p.p}</span><span class="bar"><i style="width:${v*100}%"></i></span><b>${m.av[p.k]?Math.round(v*100)+'%':'—'}</b></div>`}).join('')}`:''}
+  </div>`}).join('');
+ // days
+ const G=new Map();for(const x of R.days){const k=x.k.slice(0,7);if(!G.has(k))G.set(k,[]);G.get(k).push(x)}
+ const open=new Set([...document.querySelectorAll('details.m[data-m][open]')].map(e=>e.dataset.m));
+ const first=!document.querySelector('details.m[data-m]');
+ const firstWork=R.days.find(x=>!x.c.off);
+ $('days').innerHTML=R.days.length?[...G.entries()].map(([k,arr],gi)=>`<details class="m" data-m="${k}" ${(first&&gi===0)||open.has(k)?'open':''}><summary>${mon(arr[0].d)} · ${arr.filter(x=>!x.c.off).length} раб. дн.</summary>
+ <div class="scroll"><table class="days stack"><thead><tr><th>День</th>${PR.map(p=>`<th>${p.n}</th>`).join('')}<th>Вых.</th><th>Что делать (шт.)</th><th class="n">Готово</th><th>Действия</th></tr></thead><tbody>
+ ${arr.map(x=>`<tr class="${x.c.off?'off':''}"><td><b>${fmtD(x.d)}</b>${S.days[x.k]?' ✎':''}</td>${PR.map(p=>`<td><input type="number" min="0" max="50" step="1" inputmode="numeric" id="d-${x.k}-${p.k}" data-k="${x.k}" data-p="${p.k}" value="${x.c[p.k]}" aria-label="${p.n} ${fmtD(x.d)}"></td>`).join('')}
+ <td><input type="checkbox" id="d-${x.k}-off" data-k="${x.k}" data-p="off" ${x.c.off?'checked':''} aria-label="Выходной ${fmtD(x.d)}"></td>
+ <td class="plan">${x.c.off?'—':plannedList(x)}</td><td class="n pct">${pc(x.done/R.tot)}</td>
+ <td><span class="acts">${x===firstWork?`<button type="button" class="btn sm red" data-ok="${x.k}">Сделано по плану</button>`:''}<button type="button" class="btn sm" data-cp="${x.k}" data-mode="next">На завтра</button><button type="button" class="btn sm" data-cp="${x.k}" data-mode="all">Дальше</button></span></td></tr>`).join('')}
+ </tbody></table></div></details>`).join(''):'<p class="hint">Всё сделано: план не нужен.</p>';
+ if(f&&f.startsWith('d-')&&$(f))$(f).focus();
+}
+function setDay(k,p,v){const c=crewOf(k);if(p==='off')c.off=v;else c[p]=Math.max(0,Math.min(50,Math.round(+v||0)));S.days[k]={r:c.r,s:c.s,l:c.l,m:c.m,off:c.off};}
+$('days').addEventListener('change',e=>{const t=e.target;if(!t.dataset.k)return;setDay(t.dataset.k,t.dataset.p,t.type==='checkbox'?t.checked:t.value);commit()});
+$('journal').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;S.facts=S.facts.filter(f=>f.id!==b.dataset.del);commit()});
+$('days').addEventListener('click',e=>{
+ const ok=e.target.closest('[data-ok]');
+ if(ok){const R=simulate(),x=R.days.find(r=>r.k===ok.dataset.ok);if(!x)return;let n=0;
+  I.forEach((y,i)=>{const ops=[0,1,2,3].filter(p=>x.did[p][i]/UM[p][i]>=.999);const byN={};for(const p of ops){const q=Math.floor(x.did[p][i]/UM[p][i]+1e-6);(byN[q]=byN[q]||[]).push(p)}for(const q in byN){S.facts.push({id:Date.now().toString(36)+(n++)+Math.random().toString(36).slice(2,5),d:x.k,i:y.id,op:byN[q],n:+q})}});
+  if(!S.days[x.k])S.days[x.k]={...x.c};commit();return}
+ const b=e.target.closest('[data-cp]');if(!b)return;const k=b.dataset.cp,c=crewOf(k);
+ const R=simulate();const idx=R.days.findIndex(x=>x.k===k);
+ if(b.dataset.mode==='next'){const nx=R.days.slice(idx+1).find(x=>!x.c.off)||null;let nk=nx?nx.k:null;
+  if(!nk){const d=parse(k);for(let i=0;i<14;i++){d.setDate(d.getDate()+1);if(S.wd[(d.getDay()+6)%7]){nk=key(d);break}}}
+  if(nk)S.days[nk]={r:c.r,s:c.s,l:c.l,m:c.m,off:false};}
+ else{for(const x of R.days){if(x.k<k&&!S.days[x.k])S.days[x.k]={...S.crew,off:false}}
+  for(const dk of Object.keys(S.days)){if(dk>k&&!S.days[dk].off)delete S.days[dk]}
+  S.crew={r:c.r,s:c.s,l:c.l,m:c.m};delete S.days[k];buildForm();}
+ commit()});
+$('reset').onclick=()=>{S.days={};commit()};
+function readForm(){S.n=Math.max(1,Math.min(100,Math.round(+$('i-n').value||11)));S.start=$('i-start').value||today;S.shift=Math.max(1,Math.min(24,+$('i-shift').value||8));S.eff=Math.max(10,Math.min(200,+$('i-eff').value||100));S.ord=$('i-ord').value==='item'?'item':'kit';
+ S.wd=WDN.map((w,i)=>$('wd-'+i).checked?1:0);for(const p of PR)S.crew[p.k]=Math.max(0,Math.min(50,Math.round(+$('c-'+p.k).value||0)));commit()}
+document.querySelector('.form:not(.fact)').addEventListener('change',readForm);
+$('crew').addEventListener('change',readForm);
+
+/* ---------- save ---------- */
+let db=null,tm=null,dbReady=false;
+function commit(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}renderCalc();
+ $('save').textContent=dbReady?'Сохраняю…':'Сохранено на этом устройстве';
+ clearTimeout(tm);tm=setTimeout(push,900)}
+async function push(){if(!db||!dbReady)return;try{await db.doc('plans/main').set({...S,at:Date.now()});$('save').textContent='Сохранено. План и факт общие для всех, кто открывает сайт'}catch(e){$('save').textContent='Сохранено только на этом устройстве'}}
+(async()=>{try{
+ const t=setTimeout(()=>{if(!dbReady)$('save').textContent='Сохраняется на этом устройстве'},10000);
+ db=await window.claude?.use?.('db');if(!db){$('save').textContent='Сохраняется на этом устройстве';return}
+ const snap=await db.doc('plans/main').get();clearTimeout(t);dbReady=true;
+ if(snap.exists){S=norm(snap.data());try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}buildForm();if(!$('v-calc').hidden)renderCalc()}
+ else if(S.facts.length||Object.keys(S.days).length)push();
+ $('save').textContent='План и факт общие: сохраняются для всех, кто открывает сайт';
+}catch(e){$('save').textContent='Сохраняется на этом устройстве'}})();
+
+buildForm();buildFactForm();route();
+}
+</script>
+<script>window.M3D_DESKTOP="model.glb";window.M3D_MOBILE="model-phone.glb";window.M3D_SNAP="img/m3d.jpg";</script>
+<script src="viewer.js" onload="window.__m3dmod=1"></script>
+<script>setTimeout(function(){if(window.__m3dmod)return;var b=document.getElementById('m-box');if(!b)return;b.innerHTML='<img src="img/m3d.jpg" alt="3D-вид" style="width:100%;height:auto;display:block">';var n=document.getElementById('m-note');if(n)n.textContent='Живая 3D-модель не загрузилась, показан снимок. Изделия можно открыть на вкладке «Чертёж».'},25000)</script>
+</body>
+</html>
